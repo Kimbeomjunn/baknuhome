@@ -17,8 +17,8 @@ public class menucontroller {
     @GetMapping
     public ResponseEntity<MenuImageResponseDto> getMenuImages() {
         MenuImageResponseDto dto = MenuImageResponseDto.builder()
-                .lunchImageUrl("/images/lunch.jpg")
-                .snackImageUrl("/images/snack.jpg")
+                .lunchImageUrl("/menu/lunch.jpg")
+                .snackImageUrl("/menu/snack.png")
                 .build();
 
         return ResponseEntity.ok(dto);
