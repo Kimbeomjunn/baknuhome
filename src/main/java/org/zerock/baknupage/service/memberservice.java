@@ -9,6 +9,8 @@ import lombok.extern.log4j.Log4j2;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.zerock.baknupage.dto.logininputdto;
+import org.zerock.baknupage.entity.member;
 import org.zerock.baknupage.repository.memberrepository;
 
 
@@ -21,9 +23,19 @@ import java.util.stream.Collectors;
 @Transactional
 
 public class memberservice {
+
     private ModelMapper modelMapper;
     @Autowired
     private memberrepository memberrepository;
+    public member login(logininputdto dto) {
+        member member = memberrepository.findByLoginid(dto.getLoginid())
+                .orElseThrow(() -> new IllegalArgumentException("존재하지 않는 아이디입니다."));
 
+        // 평문 비교
+        if (!member.getPassword().equals(dto.getPassword())) {
+            throw new IllegalArgumentException("비밀번호가 일치하지 않습니다.");
+        }
 
+        return member;
+    }
 }
